@@ -106,7 +106,7 @@ def ADA_Train(source_MINE,target_MINE,Train_LoaderA,Train_LoaderB,encoder,decode
         distance_down4_loss = DistanceNet(mudown4_ct,logvardown4_ct,mudown4_mr,logvardown4_mr)
 
         if args.needMI:
-            loss_target = target_MINE(seg_outdown2_mr, seg_outdown4_mr, out_mr, recondown4_mr, recondown2_ct,
+            loss_target = target_MINE(seg_outdown2_mr, seg_outdown4_mr, out_mr, recondown4_mr, recondown2_mr,
                                       recon_mr).cuda()
             loss_target = loss_target.mean()
             loss_source = source_MINE(outdown4_ct, outdown2_ct, out_ct, recondown4_ct, recondown2_ct, recon_ct).cuda()
