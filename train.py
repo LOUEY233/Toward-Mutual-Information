@@ -214,7 +214,7 @@ def main(args):
         # scheduler2 = MultiStepLR(Loss_optim,milestones=args.milestone,gamma=0.20)
 
 
-        SourceData = C0_TrainSet(args.data_dir,args.target_num)
+        SourceData = C0_TrainSet(args.data_dir,args.source_num)
         SourceData_loader = DataLoader(SourceData, batch_size=args.batch_size, shuffle=True, num_workers=args.num_worker,
                                        pin_memory=True,drop_last = True)
 
