@@ -3,7 +3,7 @@ os.environ["KMP_DUPLICATE_LIB_OK"]="TRUE"
 from torch.backends import cudnn
 from test import SegNet_test_mr
 from torch.utils.data import Dataset, DataLoader
-from network2 import *
+from network_wo_A import *
 from loss_function import *
 from dataload import *
 from MINE2 import *
@@ -25,8 +25,8 @@ def ADA_Train(source_MINE,target_MINE,Train_LoaderA,Train_LoaderB,encoder,decode
     i=0
 
     while i<len(A_iter) and i<len(B_iter):
-        ct,ct_down2,ct_down4,label,label_down2,label_down4 ,info_ct= A_iter.next()
-        mr,mr_down2,mr_down4,info_mr= B_iter.next()
+        ct,ct_down2,ct_down4,label,label_down2,label_down4 ,info_ct= next(A_iter)
+        mr,mr_down2,mr_down4,info_mr= next(B_iter)
 
         ct= ct.cuda()
         ct_down2= ct_down2.cuda()
